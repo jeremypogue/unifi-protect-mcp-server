@@ -310,7 +310,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 "total": len(result_cameras),
                 "cameras": result_cameras
             }
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "get_camera":
             camera_id = arguments.get("camera_id")
@@ -336,7 +336,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 "up_since": str(camera.up_since) if camera.up_since else None,
             }
             
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "get_snapshot":
             camera_id = arguments.get("camera_id")
@@ -404,7 +404,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
             port = int(os.getenv("UNIFI_PROTECT_PORT", "443"))
             result["note"] = f"RTSPS streams require the UniFi Protect NVR at {host}:{port}. Use VLC or ffmpeg to view."
             
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "get_video_clip":
             camera_id = arguments.get("camera_id")
@@ -452,7 +452,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 "duration_seconds": duration_seconds,
             }
             
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "set_camera_recording":
             camera_id = arguments.get("camera_id")
@@ -504,7 +504,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 "total_cameras": camera_count,
             }
             
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "list_adoptable_devices":
             adoptable = []
@@ -548,7 +548,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 "adopted_by_other_nvr": adopted_by_other,
                 "currently_adopting": adopting,
             }
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "adopt_device":
             device_id = arguments.get("device_id")
@@ -758,7 +758,7 @@ async def call_tool(name: str, arguments: Any) -> Sequence[TextContent | ImageCo
                 },
                 "events": result_events,
             }
-            return [TextContent(type="text", text=json.dumps(result, indent=2))]
+            return [TextContent(type="text", text=json.dumps(result, indent=2, default=str))]
         
         elif name == "get_event_thumbnail":
             event_id = arguments.get("event_id")
