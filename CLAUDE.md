@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+Read AGENTS.md first: it says what this repository is and how to work in it, for any agent.
+
 ## GitHub Actions: not used
 
 This repository does not use GitHub Actions and never will. Jeremy does not pay for Actions.
